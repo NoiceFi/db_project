@@ -27,7 +27,7 @@ SELECT
 FROM dev_projects.projects p
 JOIN dev_projects.units u ON p.project_id = u.project_id
 JOIN dev_projects.contracts c ON u.unit_id = c.unit_id
-GROUP BY p.name;
+GROUP BY p.project_id, p.name;
 
 SELECT 
     CASE 
@@ -56,7 +56,7 @@ SELECT
 FROM projects p
 JOIN units u ON p.project_id = u.project_id
 WHERE u.status = 'В продаже'
-GROUP BY p.name;
+GROUP BY p.project_id, p.name;
 
 SELECT 
     cl.full_name, 
