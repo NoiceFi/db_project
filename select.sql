@@ -19,6 +19,7 @@ FROM projects p
 JOIN units u ON (p.project_id = u.project_id)
 JOIN contracts con ON u.unit_id = con.unit_id
 JOIN clients cl ON con.client_id = cl.client_id;
+
 SELECT 
 	p.name AS project_name, 
 	COUNT(c.contract_id) AS sales_count,
