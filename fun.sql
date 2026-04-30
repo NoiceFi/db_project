@@ -19,7 +19,7 @@ CREATE OR REPLACE PROCEDURE dev_projects.update_agent_clients(
 LANGUAGE plpgsql
 AS $$
 BEGIN
-    UPDATE dev_projects.contracts
+    UPDATE dev_projects.clients
     SET agent_id = p_new_agent_id
     WHERE agent_id = p_old_agent_id;
 END;
