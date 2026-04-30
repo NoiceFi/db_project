@@ -25,9 +25,9 @@ BEGIN
 END;
 $$;
 
-CREATE OR REPLACE FUNCTION dev_projects.calculate_installment_plan(
+CREATE OR REPLACE FUNCTION dev_projects.calculate_plan(
     p_unit_id INTEGER,
-    p_down_payment_percent NUMERIC,
+    p_payment_percent NUMERIC,
     p_months INTEGER DEFAULT 12
 )
 RETURNS NUMERIC
@@ -36,10 +36,10 @@ STABLE
 AS $$
 DECLARE
     v_total_price NUMERIC;
-    v_remaining_sum NUMERIC;
+    v_remain_sum NUMERIC;
 BEGIN
     SELECT market_price INTO v_total_price FROM dev_projects.units WHERE unit_id = p_unit_id;
-    v_remaining_sum := v_total_price * (1 - p_down_payment_percent / 100);
-    RETURN ROUND(v_remaining_sum / p_months, 2);
+    v_remain_sum := v_total_price * (1 - p_payment_percent / 100);
+    RETURN ROUND(v_remain_sum / p_months, 2);
 END;
 $$;
